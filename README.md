@@ -20,9 +20,12 @@
 
 Ai-Company turns a single Ubuntu server into a multi-user AI workplace built on **DeepSeek Harness (`dsh`)**. Every employee gets an isolated workspace inside a gVisor (`runsc`) container with no direct internet or LAN route. They collaborate with persistent AI teammates across group rooms, shared folders, scheduled programs, external MCP connectors, live Thai/English voice calls, and dedicated teammate computers viewable right in the browser via noVNC — while administrators control models, token quotas, egress allowlists, 2FA, and hash-backed audit logs from a separate Admin console.
 
+![My AI team view with AI teammates at their desks and live activity](docs/images/my-ai-team.png)
+
 ## Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Architecture](#architecture)
   - [System & network topology](#system--network-topology)
   - [Security & proxy isolation](#security--proxy-isolation)
@@ -55,6 +58,19 @@ Ai-Company turns a single Ubuntu server into a multi-user AI workplace built on 
 - **Skills & MCP connectors.** Built-in skill library with automated security scanning (`skill-scan.ts`) and 100+ connector definitions supporting Model Context Protocol (MCP) and OAuth integrations.
 - **Enterprise governance & 2FA.** Separate Admin console on port `:8443` (with optional IP CIDR allowlist), mandatory TOTP 2FA (Google Authenticator), one-time invite/reset links, "Test as a member" policy preview, canary workspace image releases, and full audit logging.
 - **Self-healing operations.** Automated daily PostgreSQL backups (`dsh-platform-backup.timer`), 2-minute watchdog recovery (`dsh-platform-watchdog.timer`), host-level `iptables` bridge isolation (`deploy/firewall.sh`), and side-by-side staging compose.
+
+## Screenshots
+
+| | |
+|---|---|
+| **Sign-in portal** with mandatory TOTP 2FA and audit trail | **Admin overview** with live health checks and daily token usage |
+| ![Sign-in portal](docs/images/login.png) | ![Admin overview dashboard](docs/images/admin-overview.png) |
+| **AI workforce & departments** — reusable role templates across the company | **Teammate computers** — sandboxed browser instances and website requests |
+| ![Admin AI workforce chart](docs/images/admin-workforce.png) | ![Admin teammate computers](docs/images/admin-computers.png) |
+| **Models, providers & voices** — centralized LLM proxy and Thai/English TTS | **Users & quotas** — per-user token tracking, workspaces, and 2FA status |
+| ![Models, providers and voices](docs/images/admin-models.png) | ![Users and token quotas](docs/images/admin-users.png) |
+| **Team chart** — personal AI team roster and reporting structure | **Append-only audit log** — every sign-in, policy change, and blocked egress |
+| ![User team chart](docs/images/team-chart.png) | ![Admin audit log](docs/images/admin-audit.png) |
 
 ## Architecture
 
