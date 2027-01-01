@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Spreadsheet
+Icon=libreoffice-calc
+Exec=/opt/pc/browser app spreadsheet

@@ -1,0 +1,23 @@
+# Platform layer, loaded with --patch after every profile and user patch, so it wins.
+# Baked into the image read-only; the user and the agent cannot change it.
+
+# Login comes only from the gateway: drop the launch-token link.
+- id: authentication-token
+  disabled: true
+
+- id: web-runtime
+  config:
+    publicUrl: !!js ctx.webStartup.publicUrl
+    surfaceContext: true
+    openBrowser: false
+    printUrl: false
+
+- insert:
+    - id: gateway-auth
+      name: /opt/dsh-platform/gateway-auth/index.js
+      config:
+        secret: !!js process.env.DSH_GATEWAY_SECRET
+
+# Users and the agent cannot install plugins; the Admin chooses them.
+- id: tool-plugin-manager
+  disabled: true

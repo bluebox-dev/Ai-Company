@@ -1,0 +1,24 @@
+Ai-Company (DeepSeek Harness Platform)
+Copyright (C) 2026-2027 Thanakorn Kriangudom
+
+Designed and developed by Thanakorn Kriangudom (@bluebox-dev),
+with Antigravity (Google DeepMind) contributing to architecture documentation,
+deployment packaging, and repository preparation.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License in LICENSE for more details.
+
+Third-party components and open-source software integrated or referenced:
+- DeepSeek Harness (dsh) — workspace agent runtime
+- VoiceStudio (AGPL-3.0) with VoxCPM2 (Apache-2.0) and Faster-Whisper — optional voice server
+- SearXNG (AGPL-3.0) — self-hosted metasearch backend
+- Caddy (Apache-2.0) — HTTPS reverse proxy
+- noVNC (MPL-2.0) — browser VNC client for teammate computers
+- Montserrat typeface in web/src/theme/ — SIL Open Font License 1.1

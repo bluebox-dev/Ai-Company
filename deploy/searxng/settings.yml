@@ -1,0 +1,51 @@
+# SearXNG for the dsh platform: a private metasearch backend reached only by the platform's search
+# endpoint (never by browsers or workspaces). JSON API only; no public-instance features.
+use_default_settings: true
+
+general:
+  instance_name: "dsh-platform search"
+  # Wikipedia and Wikidata require an operator contact (Wikimedia API policy). Set your organisation's
+  # contact page or mailto: address here to enable them, then: docker compose ... up -d searxng
+  contact_url: false
+  enable_metrics: false
+
+server:
+  # Overridden by SEARXNG_SECRET from deploy/.env.
+  secret_key: "set-by-environment"
+  # The platform applies per-person limits; SearXNG's own limiter needs Valkey and client IPs it never sees.
+  limiter: false
+  public_instance: false
+  image_proxy: false
+  method: "GET"
+  http_protocol_version: "1.1"
+
+search:
+  safe_search: 1
+  autocomplete: ""
+  default_lang: "auto"
+  formats:
+    - json
+
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 8.0
+  pool_connections: 50
+  pool_maxsize: 20
+  useragent_suffix: ""
+
+valkey:
+  url: false
+
+ui:
+  static_use_hash: true
+
+# Engines that need extra setup or do not suit work use.
+engines:
+  - name: wikidata
+    disabled: true
+  - name: openstreetmap
+    disabled: true
+  - name: torch
+    disabled: true
+  - name: ahmia
+    disabled: true

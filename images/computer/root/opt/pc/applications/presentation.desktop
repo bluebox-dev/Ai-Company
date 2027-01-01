@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Presentation
+Icon=libreoffice-impress
+Exec=/opt/pc/browser app presentation

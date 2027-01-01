@@ -1,0 +1,36 @@
+{
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "PasswordManagerEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "AutofillAddressEnabled": false,
+  "MetricsReportingEnabled": false,
+  "BackgroundModeEnabled": false,
+  "DnsOverHttpsMode": "off",
+  "QuicAllowed": false,
+  "PromotionsEnabled": false,
+  "DefaultBrowserSettingEnabled": false,
+  "ExtensionInstallBlocklist": [
+    "*"
+  ],
+  "DefaultNotificationsSetting": 2,
+  "DefaultGeolocationSetting": 2,
+  "AudioCaptureAllowed": false,
+  "VideoCaptureAllowed": false,
+  "ScreenCaptureAllowed": false,
+  "URLBlocklist": [
+    "file://*",
+    "javascript://*",
+    "chrome://inspect",
+    "chrome://policy",
+    "view-source:*"
+  ],
+  "DownloadDirectory": "/tmp/pc/dl",
+  "HomepageLocation": "about:blank",
+  "RestoreOnStartup": 5,
+  "DefaultSearchProviderEnabled": true,
+  "DefaultSearchProviderName": "Search",
+  "DefaultSearchProviderKeyword": "search",
+  "DefaultSearchProviderSearchURL": "http://localhost:7001/.search?q={searchTerms}",
+  "SearchSuggestEnabled": false
+}

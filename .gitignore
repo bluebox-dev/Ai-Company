@@ -1,0 +1,14 @@
+# Secrets and host-specific deployment files
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+deploy/caddy-root-ca.crt
+
+# Build artifacts and dependencies
+node_modules/
+web/dist/
+images/dsh/dsh-src.tar
+
+# OS / editor
+.DS_Store
+*.log

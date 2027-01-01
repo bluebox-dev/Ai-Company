@@ -1,0 +1,4 @@
+#!/bin/sh
+# What the dock and links open: "browser [address]" or "browser app <files|spreadsheet|document|presentation>".
+if [ "${1:-}" = app ]; then set -- "app=$2"; else set -- "url=${1:-}"; fi
+exec curl -s -m 40 --unix-socket /tmp/pc/local.sock -X POST --data-urlencode "$1" http://pc/ -o /dev/null

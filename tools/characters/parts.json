@@ -1,0 +1,165 @@
+{
+ "representative": {
+  "ink": 42
+ },
+ "chief": {
+  "parts": {
+   "16": "item"
+  }
+ },
+ "researcher": {
+  "parts": {
+   "10": "item",
+   "8": "top",
+   "11": "item",
+   "16": "item"
+  }
+ },
+ "designer": {
+  "ink": 17
+ },
+ "architect": {
+  "parts": {
+   "18": "item",
+   "19": "item",
+   "23": "item",
+   "24": "item"
+  }
+ },
+ "backend": {
+  "parts": {
+   "1": "item",
+   "2": "item",
+   "3": "item",
+   "4": "item",
+   "5": "item",
+   "6": "item",
+   "7": "item",
+   "8": "item",
+   "10": "item",
+   "12": "item",
+   "16": "item",
+   "18": "item"
+  },
+  "solids": {
+   "0": "dark",
+   "1": "dark",
+   "2": "dark"
+  }
+ },
+ "content": {
+  "parts": {
+   "12": "item"
+  }
+ },
+ "advocate": {
+  "parts": {
+   "11": "item"
+  },
+  "solids": {
+   "1": "hair"
+  }
+ },
+ "people": {
+  "parts": {
+   "16": "item"
+  }
+ },
+ "analyst": {
+  "parts": {
+   "10": "item",
+   "11": "item",
+   "13": "item",
+   "15": "item",
+   "17": "item",
+   "22": "item",
+   "16": "top",
+   "21": "top",
+   "24": "top"
+  }
+ },
+ "ai": {
+  "parts": {
+   "2": "item",
+   "3": "item",
+   "6": "item",
+   "7": "item",
+   "8": "item",
+   "10": "top",
+   "13": "top",
+   "15": "top",
+   "12": "shade"
+  },
+  "solids": {
+   "0": "dark",
+   "1": "dark",
+   "2": "dark"
+  }
+ },
+ "qa": {
+  "ink": 42,
+  "parts": {
+   "13": "item",
+   "14": "bg",
+   "5": "shade",
+   "6": "skin"
+  }
+ },
+ "devops": {
+  "parts": {
+   "1": "top",
+   "2": "top",
+   "3": "top",
+   "10": "top",
+   "4": "item",
+   "9": "hair",
+   "11": "hair"
+  }
+ },
+ "security": {
+  "parts": {
+   "2": "skin",
+   "3": "skin",
+   "4": "skin",
+   "6": "skin",
+   "7": "skin",
+   "5": "item",
+   "9": "shade",
+   "8": "top",
+   "11": "top",
+   "12": "top"
+  }
+ },
+ "growth": {
+  "solids": {
+   "0": "dark",
+   "1": "dark",
+   "2": "dark"
+  }
+ },
+ "workplace": {
+  "parts": {
+   "4": "top",
+   "5": "top",
+   "7": "top",
+   "8": "top",
+   "15": "item",
+   "17": "item"
+  },
+  "solids": {
+   "1": "dark"
+  }
+ },
+ "writer": {
+  "parts": {
+   "10": "top"
+  }
+ },
+ "automation": {
+  "parts": {
+   "9": "item",
+   "11": "item",
+   "12": "item"
+  }
+ }
+}

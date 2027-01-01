@@ -1,0 +1,134 @@
+{
+ "ceo": {
+  "background": "#f59e9d",
+  "top": "#363331",
+  "hair": "#3e3938",
+  "skin": "#fff"
+ },
+ "representative": {
+  "background": "#e5c071",
+  "top": "#3a3835",
+  "hair": "#2e2c28",
+  "skin": "#fff"
+ },
+ "chief": {
+  "background": "#fc9a81",
+  "top": "#9f9e9d",
+  "hair": "#797876",
+  "skin": "#fff"
+ },
+ "researcher": {
+  "background": "#c2e9d3",
+  "top": "#b0bfb3",
+  "hair": "#131313",
+  "skin": "#fff"
+ },
+ "designer": {
+  "background": "#e2c1ec",
+  "top": "#575859",
+  "hair": "#cccbc9",
+  "skin": "#fff"
+ },
+ "architect": {
+  "background": "#cec0f2",
+  "top": "#897d9a",
+  "hair": "#6c6c6b",
+  "skin": "#fff"
+ },
+ "backend": {
+  "background": "#b1d7f4",
+  "top": "#b7d3ec",
+  "hair": "#615f5d",
+  "skin": "#fff"
+ },
+ "frontend": {
+  "background": "#c2e9c1",
+  "top": "#3e3d3c",
+  "hair": "#292a29",
+  "skin": "#fff"
+ },
+ "content": {
+  "background": "#ffcaa8",
+  "top": "#d4b7a0",
+  "hair": "#9f9f9c",
+  "skin": "#fff"
+ },
+ "writer": {
+  "background": "#b4c4af",
+  "top": "#98a393",
+  "hair": "#404040",
+  "skin": "#fff"
+ },
+ "advocate": {
+  "background": "#b2d6f5",
+  "top": "#b7c1cc",
+  "hair": "#383939",
+  "skin": "#fff"
+ },
+ "agile": {
+  "background": "#c1e9c3",
+  "top": "#c2d7c4",
+  "hair": "#727272",
+  "skin": "#fff"
+ },
+ "people": {
+  "background": "#faea9e",
+  "top": "#ebdc9f",
+  "hair": "#787878",
+  "skin": "#fff"
+ },
+ "analyst": {
+  "background": "#cbe7f0",
+  "top": "#acbcc2",
+  "hair": "#cedce3",
+  "skin": "#fff"
+ },
+ "ai": {
+  "background": "#fae99f",
+  "top": "#f6e69d",
+  "hair": "#c7cbcf",
+  "skin": "#fff"
+ },
+ "qa": {
+  "background": "#cdc0f3",
+  "top": "#aca1c0",
+  "hair": "#4a4646",
+  "skin": "#fff"
+ },
+ "devops": {
+  "background": "#fdcdac",
+  "top": "#dab99c",
+  "hair": "#837f7a",
+  "skin": "#fff"
+ },
+ "security": {
+  "background": "#fae9a0",
+  "top": "#cfc087",
+  "hair": "#979275",
+  "skin": "#d2cdc2"
+ },
+ "growth": {
+  "background": "#fdc0d1",
+  "top": "#f4c3cc",
+  "hair": "#a8a8a7",
+  "skin": "#fff"
+ },
+ "success": {
+  "background": "#cdc0f2",
+  "top": "#c6bbe0",
+  "hair": "#43403f",
+  "skin": "#fff"
+ },
+ "workplace": {
+  "background": "#cce7f1",
+  "top": "#c9dce9",
+  "hair": "#3a3837",
+  "skin": "#fff"
+ },
+ "automation": {
+  "background": "#ffcdaa",
+  "top": "#3d3c3a",
+  "hair": "#2e2c29",
+  "skin": "#fff"
+ }
+}

@@ -1,0 +1,32 @@
+# A second, separate installation on the same host, to try a new version before production gets it:
+# its own database, network, folders and certificate, reachable only from this machine (https://127.0.0.1).
+#   docker compose -p dsh-stage --env-file deploy/.env.staging -f deploy/compose.yml -f deploy/compose.staging.yml up -d
+services:
+  # Staging never comes back by itself: after a restart of the machine production has it alone.
+  postgres: { restart: "no", oom_score_adj: 700 }
+  searxng: { restart: "no", oom_score_adj: 700 }
+  voice: { restart: "no", oom_score_adj: 900 }
+  caddy: { restart: "no", oom_score_adj: 700 }
+  platform:
+    restart: "no"
+    oom_score_adj: 700
+    environment:
+      USER_NETWORK: dsh-stage-users
+      PLATFORM_USER_IP: 172.31.0.2
+      POLICY_DIR: /srv/dsh-stage/policies
+      DATA_DIR: /srv/dsh-stage/data
+      MAX_RUNNING_CONTAINERS: "10"
+      MAX_RUNNING_COMPUTERS: "6"
+      # Tests only: the mock service of test/connections.mjs lives on the private backend network.
+      CONNECT_ALLOW_PRIVATE: mock-mcp
+    volumes: !override
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /srv/dsh-stage/policies:/srv/dsh-stage/policies
+      - /srv/dsh-stage/data:/srv/dsh-stage/data
+    networks:
+      users: { aliases: [dsh-platform], ipv4_address: 172.31.0.2 }
+networks:
+  users: !override
+    name: dsh-stage-users
+    internal: true
+    ipam: { config: [{ subnet: 172.31.0.0/16 }] }

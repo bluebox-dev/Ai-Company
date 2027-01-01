@@ -1,0 +1,151 @@
+name: dsh-platform
+
+services:
+  postgres:
+    image: postgres:17-bookworm
+    oom_score_adj: -800
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dsh
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: dsh
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dsh -d dsh"]
+      interval: 5s
+      retries: 20
+
+  platform:
+    image: dsh-platform:${PLATFORM_VERSION:-latest}
+    oom_score_adj: -600
+    build: { context: .., dockerfile: Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://dsh:${POSTGRES_PASSWORD}@postgres:5432/dsh
+      PLATFORM_MASTER_KEY: ${PLATFORM_MASTER_KEY}
+      USER_ORIGIN: https://${PUBLIC_HOST}
+      ADMIN_ORIGIN: https://${PUBLIC_HOST}:8443
+      TRUSTED_HOST: ${PUBLIC_HOST}
+      INTERNAL_LLM_URL: http://dsh-platform:8090
+      SEARXNG_URL: http://searxng:8080
+      # The voice server below, when it is switched on (COMPOSE_PROFILES=voice and VOICE_KEY in .env).
+      VOICE_URL: ${VOICE_URL:-}
+      VOICE_KEY: ${VOICE_KEY:-}
+      EGRESS_PROXY: http://dsh-platform:3128
+      USER_IMAGE: ${USER_IMAGE}
+      # The computer each AI teammate can have (images/computer). Empty turns the feature off.
+      COMPUTER_IMAGE: ${COMPUTER_IMAGE:-}
+      MAX_RUNNING_COMPUTERS: ${MAX_RUNNING_COMPUTERS:-12}
+      USER_NETWORK: dsh-users
+      PLATFORM_USER_IP: 172.30.0.2
+      USER_RUNTIME: ${USER_RUNTIME:-runsc}
+      POLICY_DIR: /srv/dsh-platform/policies
+      DATA_DIR: /srv/dsh-platform/data
+      BOOTSTRAP_OWNER: ${BOOTSTRAP_OWNER:-owner}
+      BOOTSTRAP_PASSWORD: ${BOOTSTRAP_PASSWORD}
+      MAX_RUNNING_CONTAINERS: ${MAX_RUNNING_CONTAINERS:-100}
+      AUDIT_RETENTION_MIN_DAYS: ${AUDIT_RETENTION_MIN_DAYS:-365}
+      RUN_RETENTION_DAYS: ${RUN_RETENTION_DAYS:-180}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Same path inside and outside: policy files are bind-mounted into user containers by host path.
+      - /srv/dsh-platform/policies:/srv/dsh-platform/policies
+      - /srv/dsh-platform/data:/srv/dsh-platform/data
+    networks:
+      backend: {}
+      edge: {}
+      search: {}
+      users:
+        aliases: [dsh-platform]
+        # Fixed address: gVisor workspaces cannot use Docker's embedded DNS, so they get
+        # this address in /etc/hosts instead.
+        ipv4_address: 172.30.0.2
+
+  # Private metasearch backend. No published port: only the platform reaches it, on the internal
+  # "search" network; it reaches search engines through its own outbound network.
+  searxng:
+    image: searxng/searxng@sha256:dd79ab04f65f3a68b5fcf5530b6fb51958b2e1e965c9e771318571e600fcd5f2
+    restart: unless-stopped
+    user: "977:977"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?run deploy/init-env.sh or add SEARXNG_SECRET to .env}
+      GRANIAN_WORKERS: "2"
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    tmpfs:
+      - /var/cache/searxng:uid=977,gid=977,mode=0700,size=64m
+      - /tmp:uid=977,gid=977,mode=0700,size=64m
+    networks: [search, search-out]
+
+  # Hears and speaks for calls and dictation (images/voice): Whisper large-v3 turbo, and VoxCPM2 for teammates' own
+  # voices. Only the platform reaches it; it has no route out, so its weights are put into the volume beforehand
+  # (docs/operations.md). It uses this host's graphics card through CDI (nvidia-ctk cdi generate); on a host without
+  # one, remove `devices`: it then only hears, on the CPU.
+  voice:
+    image: dsh-voice:${VOICE_VERSION:-1}
+    # If memory ever runs out, the voice server is ended first and starts again by itself; the database, the
+    # platform and the entrance are kept (their number is low).
+    oom_score_adj: 600
+    profiles: [voice]
+    restart: unless-stopped
+    # Never without a key.
+    entrypoint: [sh, -c, '[ -n "$$OMNIVOICE_API_KEY" ] || { echo "VOICE_KEY is not set"; exit 1; }; exec python3 backend/docker_entrypoint.py']
+    environment:
+      OMNIVOICE_API_KEY: ${VOICE_KEY:-}
+      OMNIVOICE_DATA_DIR: /app/omnivoice_data
+      HF_HUB_OFFLINE: "1"
+    devices:
+      - nvidia.com/gpu=all
+    cpus: 8
+    mem_limit: 14g
+    volumes:
+      - voice_data:/app/omnivoice_data
+    networks: [backend]
+
+  caddy:
+    image: caddy:2-alpine
+    oom_score_adj: -600
+    restart: unless-stopped
+    depends_on: [platform]
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST}
+      ADMIN_ALLOWED_IPS: ${ADMIN_ALLOWED_IPS:-0.0.0.0/0 ::/0}
+    ports:
+      - "${PUBLIC_HOST}:80:80"
+      - "${PUBLIC_HOST}:443:443"
+      - "${PUBLIC_HOST}:8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+
+networks:
+  backend: { internal: true }
+  # Platform <-> SearXNG only.
+  search: { internal: true }
+  # SearXNG -> search engines.
+  search-out: {}
+  edge: {}
+  # Workspaces live here: no route out. They reach only the platform (LLM and egress proxies).
+  users:
+    name: dsh-users
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
+
+volumes:
+  pgdata:
+  voice_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,53 @@
+{
+	# Certificates come from Caddy's own local CA ("tls internal"). Distribute its root
+	# certificate to users' machines: see docs/operations.md, "Trust the HTTPS certificate".
+	admin off
+	# Browsers send no SNI when they connect by IP address.
+	default_sni {$PUBLIC_HOST}
+	servers {
+		timeouts {
+			read_header 30s
+		}
+	}
+}
+
+https://{$PUBLIC_HOST} {
+	tls internal
+	encode zstd gzip
+	reverse_proxy platform:8080 {
+		flush_interval -1
+		header_up X-Forwarded-For {remote_host}
+	}
+	log {
+		output stdout
+		# Webhook addresses carry their secret: keep it out of the access log.
+		format filter {
+			wrap json
+			request>uri regexp "(/_platform/api/hooks/[^/?]+/)[^/?]+" "${1}REDACTED"
+		}
+	}
+}
+
+https://{$PUBLIC_HOST}:8443 {
+	tls internal
+	# Optional: limit the admin console to these networks (space-separated CIDRs) via ADMIN_ALLOWED_IPS in .env.
+	@outside not remote_ip {$ADMIN_ALLOWED_IPS}
+	respond @outside "The admin console is not available from this network." 403
+	encode zstd gzip
+	reverse_proxy platform:8081 {
+		header_up X-Forwarded-For {remote_host}
+	}
+	log {
+		output stdout
+		format json
+	}
+}
+
+# The sign-in return name for outside services (Admin → Connectors → return address), when there is one: add a site
+# for exactly that name, for example
+#   https://signin.example.org {
+#     tls internal
+#     reverse_proxy platform:8080 { header_up X-Forwarded-For {remote_host} }
+#   }
+# Not a catch-all with on-demand certificates: while the platform restarts, Caddy cannot ask it, and a renewal of the
+# main certificate that falls in that moment left HTTPS hanging (2026-12-20).

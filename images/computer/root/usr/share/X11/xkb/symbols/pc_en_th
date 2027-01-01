@@ -1,0 +1,56 @@
+// The keyboard of a teammate's computer: English as printed, and every Thai letter behind the third level. What a
+// person types arrives as letters, not as keys, and the screen server has room for only about twenty letters that its
+// keyboard does not know. With this layout it knows them all. Made from the layouts "us" and "th".
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    name[Group1]= "English and Thai";
+    include "us(basic)"
+    key <AB01> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ z, Z, Thai_phophung, NoSymbol ] };
+    key <AB02> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ x, X, Thai_popla, NoSymbol ] };
+    key <AB03> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ c, C, Thai_saraae, Thai_choching ] };
+    key <AB04> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ v, V, Thai_oang, Thai_honokhuk ] };
+    key <AB05> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ b, B, Thai_sarai, Thai_phinthu ] };
+    key <AB06> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ n, N, Thai_sarauee, Thai_thanthakhat ] };
+    key <AB07> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ m, M, Thai_thothahan, NoSymbol ] };
+    key <AB08> { type[Group1]= "FOUR_LEVEL", [ comma, less, Thai_moma, Thai_thophuthao ] };
+    key <AB09> { type[Group1]= "FOUR_LEVEL", [ period, greater, Thai_saraaimaimuan, Thai_lochula ] };
+    key <AB10> { type[Group1]= "FOUR_LEVEL", [ slash, question, Thai_fofa, Thai_lu ] };
+    key <AC01> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ a, A, Thai_fofan, Thai_ru ] };
+    key <AC02> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ s, S, Thai_hohip, Thai_khorakhang ] };
+    key <AC03> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ d, D, Thai_kokai, Thai_topatak ] };
+    key <AC04> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ f, F, Thai_dodek, Thai_sarao ] };
+    key <AC05> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ g, G, Thai_sarae, Thai_chochoe ] };
+    key <AC06> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ h, H, Thai_maitho, Thai_maitaikhu ] };
+    key <AC07> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ j, J, Thai_maiek, Thai_maichattawa ] };
+    key <AC08> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ k, K, Thai_saraaa, Thai_sorusi ] };
+    key <AC09> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ l, L, Thai_sosua, Thai_sosala ] };
+    key <AC10> { type[Group1]= "FOUR_LEVEL", [ semicolon, colon, Thai_wowaen, Thai_soso ] };
+    key <AC11> { type[Group1]= "FOUR_LEVEL", [ apostrophe, quotedbl, Thai_ngongu, NoSymbol ] };
+    key <AD01> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ q, Q, Thai_maiyamok, Thai_leksun ] };
+    key <AD02> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ w, W, Thai_saraaimaimalai, NoSymbol ] };
+    key <AD03> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ e, E, Thai_saraam, Thai_dochada ] };
+    key <AD04> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ r, R, Thai_phophan, Thai_thonangmontho ] };
+    key <AD05> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ t, T, Thai_saraa, Thai_thothong ] };
+    key <AD06> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ y, Y, Thai_maihanakat, Thai_nikhahit ] };
+    key <AD07> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ u, U, Thai_saraii, Thai_maitri ] };
+    key <AD08> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ i, I, Thai_rorua, Thai_nonen ] };
+    key <AD09> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ o, O, Thai_nonu, Thai_paiyannoi ] };
+    key <AD10> { type[Group1]= "FOUR_LEVEL_SEMIALPHABETIC", [ p, P, Thai_yoyak, Thai_yoying ] };
+    key <AD11> { type[Group1]= "FOUR_LEVEL", [ bracketleft, braceleft, Thai_bobaimai, Thai_thothan ] };
+    key <AD12> { type[Group1]= "FOUR_LEVEL", [ bracketright, braceright, Thai_loling, NoSymbol ] };
+    key <AE01> { type[Group1]= "FOUR_LEVEL", [ 1, exclam, Thai_lakkhangyao, NoSymbol ] };
+    key <AE02> { type[Group1]= "FOUR_LEVEL", [ 2, at, NoSymbol, Thai_leknung ] };
+    key <AE03> { type[Group1]= "FOUR_LEVEL", [ 3, numbersign, NoSymbol, Thai_leksong ] };
+    key <AE04> { type[Group1]= "FOUR_LEVEL", [ 4, dollar, Thai_phosamphao, Thai_leksam ] };
+    key <AE05> { type[Group1]= "FOUR_LEVEL", [ 5, percent, Thai_thothung, Thai_leksi ] };
+    key <AE06> { type[Group1]= "FOUR_LEVEL", [ 6, asciicircum, Thai_sarau, Thai_sarauu ] };
+    key <AE07> { type[Group1]= "FOUR_LEVEL", [ 7, ampersand, Thai_saraue, Thai_baht ] };
+    key <AE08> { type[Group1]= "FOUR_LEVEL", [ 8, asterisk, Thai_khokhwai, Thai_lekha ] };
+    key <AE09> { type[Group1]= "FOUR_LEVEL", [ 9, parenleft, Thai_totao, Thai_lekhok ] };
+    key <AE10> { type[Group1]= "FOUR_LEVEL", [ 0, parenright, Thai_chochan, Thai_lekchet ] };
+    key <AE11> { type[Group1]= "FOUR_LEVEL", [ minus, underscore, Thai_khokhai, Thai_lekpaet ] };
+    key <AE12> { type[Group1]= "FOUR_LEVEL", [ equal, plus, Thai_chochang, Thai_lekkao ] };
+    key <BKSL> { type[Group1]= "FOUR_LEVEL", [ backslash, bar, Thai_khokhuat, Thai_khokhon ] };
+    key <TLDE> { type[Group1]= "FOUR_LEVEL", [ grave, asciitilde, NoSymbol, NoSymbol ] };
+    include "level3(ralt_switch)"
+};
